@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>기업 재무 심층 분석</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="layout">
+    <header class="page-header">
+      <h1 class="page-title">기업 재무 심층 분석</h1>
+      <p class="page-sub">손익·대차·현금흐름 입력 후 지표와 투자 판단 근거를 확인합니다. (공시·IR 수치를 직접 입력)</p>
+    </header>
+
+    <section class="panel" aria-labelledby="company-heading">
+      <h2 id="company-heading" class="panel-title">기업 정보</h2>
+      <div class="form-grid">
+        <label class="field">
+          <span class="field-label">기업명</span>
+          <input type="text" id="companyName" placeholder="예: ○○전자" autocomplete="organization" />
+        </label>
+        <label class="field">
+          <span class="field-label">종목코드</span>
+          <input type="text" id="stockCode" placeholder="예: 005930" inputmode="numeric" maxlength="10" />
+        </label>
+        <label class="field">
+          <span class="field-label">금액 단위</span>
+          <select id="unitScale" aria-label="금액 단위">
+            <option value="1">원</option>
+            <option value="1000000" selected>백만 원</option>
+            <option value="1000000000">십억 원</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">분석 연도 수</span>
+          <select id="yearCount" aria-label="분석 연도 수">
+            <option value="3">3년</option>
+            <option value="4" selected>4년</option>
+            <option value="5">5년</option>
+          </select>
+        </label>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn btn-secondary" id="btnSample">샘플 데이터 불러오기</button>
+        <button type="button" class="btn btn-secondary" id="btnClear">입력 초기화</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="statements-heading">
+      <h2 id="statements-heading" class="panel-title">연도별 재무 입력</h2>
+      <p class="panel-hint">최신 연도가 오른쪽에 오도록 과거→현재 순으로 입력하세요.</p>
+      <div class="table-wrap" id="inputTableWrap"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="valuation-heading">
+      <h2 id="valuation-heading" class="panel-title">밸류에이션 입력 (최근 기준)</h2>
+      <div class="form-grid form-grid-wide">
+        <label class="field">
+          <span class="field-label">주가 (원)</span>
+          <input type="number" id="stockPrice" placeholder="0" min="0" step="any" />
+        </label>
+        <label class="field">
+          <span class="field-label">유통·발행주식수 (주)</span>
+          <input type="number" id="sharesOutstanding" placeholder="0" min="0" step="1" />
+        </label>
+        <label class="field">
+          <span class="field-label">이자발생 부채 합계 (단위 동일)</span>
+          <input type="number" id="interestBearingDebt" placeholder="차입금+사채 등" min="0" step="any" />
+        </label>
+        <label class="field">
+          <span class="field-label">현금·현금성자산 (단위 동일)</span>
+          <input type="number" id="cashAndEquiv" placeholder="0" min="0" step="any" />
+        </label>
+        <label class="field">
+          <span class="field-label">감가상각+무형자산상각 (당기, 단위 동일)</span>
+          <input type="number" id="depreciation" placeholder="EBITDA 산출용" min="0" step="any" />
+        </label>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="results-heading">
+      <h2 id="results-heading" class="panel-title">손익계산서 지표</h2>
+      <div class="metric-grid" id="incomeMetrics"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">대차대조표 지표</h2>
+      <div class="metric-grid" id="balanceMetrics"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">현금흐름 패턴</h2>
+      <div id="cashflowPattern" class="narrative-block"></div>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">핵심 투자 지표</h2>
+      <div class="metric-grid" id="valuationMetrics"></div>
+    </section>
+
+    <section class="panel panel-highlight">
+      <h2 class="panel-title">투자 판단 근거 요약</h2>
+      <div id="investmentThesis" class="narrative-block"></div>
+      <p class="disclaimer">본 화면은 입력값 기반 자동 요약이며, 투자 권유가 아닙니다. 실제 투자 전 공시·컨센서스·업종·거시 변수를 반드시 검토하세요.</p>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
